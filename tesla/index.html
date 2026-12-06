@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla conectado</title><style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;padding:24px;max-width:600px;margin:auto}
+code{display:block;word-break:break-all;background:#222;padding:14px;border-radius:8px;font-size:15px;margin:14px 0}
+button{font-size:18px;padding:12px 20px;border-radius:8px;border:0;background:#3e6ae1;color:#fff}</style></head><body>
+<h2>Código de Tesla</h2><p id="msg">Copia este código y pégalo en la terminal de tesla-fleet:</p><code id="c">…</code>
+<button onclick="navigator.clipboard.writeText(document.getElementById('c').textContent).then(()=>this.textContent='Copiado ✓')">Copiar</button>
+<script>const p=new URLSearchParams(location.search);const c=p.get('code');document.getElementById('c').textContent=c||('Error: '+(p.get('error_description')||p.get('error')||'no hay código'));if(!c)document.querySelector('button').style.display='none';</script>
+</body></html>
